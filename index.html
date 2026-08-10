@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mark Lito Galbo — Computer Engineering</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #050b12;
+      --bg2:       #080f18;
+      --panel:     #0a141f;
+      --border:    #0d2236;
+      --cyan:      #00e5ff;
+      --green:     #00ff9d;
+      --amber:     #ffb800;
+      --red:       #ff3e5e;
+      --text:      #c9d8e8;
+      --muted:     #4a6580;
+      --mono:      'Share Tech Mono', monospace;
+      --head:      'Exo 2', sans-serif;
+      --body:      'Rajdhani', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── CIRCUIT BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(5,11,18,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: .9rem;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--green); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+    }
+    nav ul a {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--cyan); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #intro {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated circuit nodes */
+    .circuit-nodes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .node {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0;
+      animation: pulse-node 4s infinite;
+    }
+    .node::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      transform: translateY(-50%);
+    }
+    @keyframes pulse-node {
+      0%,100% { opacity: 0; transform: scale(1); }
+      50% { opacity: .6; transform: scale(1.6); }
+    }
+
+    .hero-inner { max-width: 900px; }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--green);
+      letter-spacing: 3px;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 40px; height: 1px;
+      background: var(--green);
+    }
+
+    h1.hero-name {
+      font-family: var(--head);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+    h1.hero-name em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .hero-role {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .hero-role span { color: var(--amber); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.6rem;
+      font-family: var(--mono);
+      font-size: .82rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--bg);
+      border: 1px solid var(--cyan);
+    }
+    .btn-primary:hover { background: transparent; color: var(--cyan); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+    .btn-outline:hover { background: rgba(0,229,255,.1); }
+
+    /* big bg text */
+    .bg-text {
+      position: absolute;
+      right: -2vw; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--head);
+      font-size: clamp(100px, 18vw, 220px);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0,229,255,.06);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* scan line */
+    .scanline {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: .3;
+      animation: scan 6s linear infinite;
+    }
+    @keyframes scan { from { top: 0 } to { top: 100% } }
+
+    /* ── SECTION COMMON ── */
+    .section-wrap {
+      padding: 90px 5vw;
+    }
+    .sec-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--cyan);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .sec-label::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--cyan);
+    }
+    h2.sec-title {
+      font-family: var(--head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    h2.sec-title em { font-style: normal; color: var(--cyan); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .profile-card {
+      position: relative;
+    }
+    .profile-img-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .profile-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border: 1px solid var(--cyan);
+      border-radius: 4px;
+      opacity: .4;
+    }
+    .profile-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 60%; height: 60%;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+    }
+    .profile-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(30%) contrast(1.1);
+      border-radius: 4px;
+    }
+    .profile-badge {
+      margin-top: 1.5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      padding: 1rem 1.2rem;
+      font-family: var(--mono);
+      font-size: .78rem;
+      line-height: 2;
+      color: var(--text);
+    }
+    .profile-badge .label { color: var(--muted); }
+    .profile-badge .val { color: var(--cyan); }
+
+    .about-text p {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    /* skills bars */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .skill-item { }
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: .8rem;
+      margin-bottom: .4rem;
+    }
+    .skill-head .name { color: var(--text); }
+    .skill-head .pct { color: var(--cyan); }
+    .skill-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: fill-bar 1.2s ease forwards;
+      animation-play-state: paused;
+    }
+    .skill-fill.animate { animation-play-state: running; }
+    @keyframes fill-bar { to { transform: scaleX(1); } }
+
+    /* ── CAREER ── */
+    #career { background: var(--bg); }
+    .timeline {
+      position: relative;
+      margin-top: 3rem;
+      padding-left: 2.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.8rem;
+      padding-left: 1.5rem;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: .4rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .tl-dot::before {
+      content: '';
+      position: absolute;
+      left: -4px; top: -4px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,229,255,.35);
+    }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--amber);
+      letter-spacing: 2px;
+      margin-bottom: .4rem;
+    }
+    .tl-title {
+      font-family: var(--head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .2rem;
+    }
+    .tl-org {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--cyan);
+      margin-bottom: .8rem;
+    }
+    .tl-desc {
+      font-size: .98rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .tl-desc li { margin-left: 1.2rem; margin-bottom: .3rem; }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--bg2); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .port-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      transition: border-color .3s, transform .3s;
+    }
+    .port-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+    .port-card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter .3s;
+    }
+    .port-card:hover .port-card-img { filter: grayscale(0); }
+    .port-card-body { padding: 1.1rem 1.3rem; }
+    .port-card-type {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .port-card-title {
+      font-family: var(--head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+    .port-card-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .port-card-footer {
+      padding: .8rem 1.3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .port-link {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .port-link:hover { color: var(--green); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .svc-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      transition: border-color .3s;
+      overflow: hidden;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--cyan);
+      transition: height .35s;
+    }
+    .svc-card:hover { border-color: rgba(0,229,255,.4); }
+    .svc-card:hover::before { height: 100%; }
+    .svc-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .svc-title {
+      font-family: var(--head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .6rem;
+    }
+    .svc-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+    .contact-info h3 {
+      font-family: var(--head);
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .cinfo-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+    .cinfo-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      background: var(--panel);
+    }
+    .cinfo-text { font-size: .95rem; }
+    .cinfo-text strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      margin-bottom: .2rem;
+    }
+
+    /* contact form */
+    .contact-form { }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: .75rem 1rem;
+      font-family: var(--body);
+      font-size: .98rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color .25s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--cyan); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .footer-social a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: .85rem;
+      transition: color .25s;
+    }
+    .footer-social a:hover { color: var(--cyan); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .bg-text { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── TERMINAL CURSOR ── */
+    .cursor {
+      display: inline-block;
+      width: 10px; height: 1.1em;
+      background: var(--cyan);
+      margin-left: 3px;
+      animation: blink .8s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* status bar */
+    .status-bar {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">&lt;<span>mark</span>.galbo /&gt;</div>
+  <ul>
+    <li><a href="#intro">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#career">CAREER</a></li>
+    <li><a href="#portfolio">WORKS</a></li>
+    <li><a href="#services">SERVICES</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="intro">
+  <div class="scanline"></div>
+  <div class="circuit-nodes" id="nodes"></div>
+  <div class="bg-text">CE</div>
+  <div class="hero-inner">
+    <div class="hero-tag">SYSTEM INITIALIZED — STUDENT.EXE RUNNING</div>
+    <h1 class="hero-name">Mark Lito<br><em>Galbo</em></h1>
+    <div class="hero-role">
+      &gt; <span>Computer Engineering Student</span> @ University of Bohol<span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Building at the intersection of hardware and software. From embedded systems and robotics to AI-powered web apps — I engineer solutions that bridge the physical and digital world.
+    </p>
+    <div class="btn-group">
+      <a href="#portfolio" class="btn btn-primary">VIEW PROJECTS</a>
+      <a href="#contact" class="btn btn-outline">HIRE ME</a>
+    </div>
+    <div class="status-bar">
+      <div class="status-item"><div class="status-dot"></div> AVAILABLE FOR INTERNSHIP</div>
+      <div class="status-item"><div class="status-dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber)"></div> BOHOL, PHILIPPINES</div>
+      <div class="status-item"><div class="status-dot" style="background:var(--cyan);box-shadow:0 0 6px var(--cyan)"></div> CPE STUDENT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="sec-label">ABOUT</div>
+    <h2 class="sec-title">Who <em>I Am</em></h2>
+
+    <div class="about-grid">
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="images/galbo.jpg" alt="Mark Lito Galbo" onerror="this.src='https://placehold.co/260x340/0a141f/00e5ff?text=MG'">
+        </div>
+        <div class="profile-badge">
+          <div><span class="label">NAME:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span class="val">Mark Lito Galbo</span></div>
+          <div><span class="label">BORN:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Nov 03, 2004</div>
+          <div><span class="label">ORIGIN:&nbsp;&nbsp;&nbsp; </span>Garcia Hernandez, Bohol</div>
+          <div><span class="label">COURSE:&nbsp;&nbsp; </span><span class="val">Computer Engineering</span></div>
+          <div><span class="label">EMAIL:&nbsp;&nbsp;&nbsp;&nbsp; </span>arielgalbo09@gmail.com</div>
+          <div><span class="label">STATUS:&nbsp;&nbsp;&nbsp; </span><span style="color:var(--green)">● ACTIVE</span></div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          I'm a 19-year-old Computer Engineering student driven by an obsession with how things work — whether it's a microcontroller reading sensor data or a neural network identifying fish species. I grew up in Garcia Hernandez, Bohol, and every project I build carries a bit of that island-maker spirit.
+        </p>
+        <p>
+          My work spans the full hardware-software stack: I wire up Arduino circuits, train machine learning models, build web applications, and design UIs — often all within the same project. Basketball keeps me competitive and team-oriented, values I bring straight into engineering collaborations.
+        </p>
+        <p>
+          I'm actively seeking internship opportunities where I can apply embedded systems, computer vision, or full-stack skills in a real-world engineering environment.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">Python / AI/ML</span><span class="pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.4s;width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">Arduino / Embedded</span><span class="pct">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.3s;width:82%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">Web Dev (HTML/CSS/JS)</span><span class="pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.2s;width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">Java / Desktop Apps</span><span class="pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.5s;width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">MATLAB / Numerical</span><span class="pct">72%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.6s;width:72%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="name">UI/UX Design</span><span class="pct">78%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="animation-duration:1.1s;width:78%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CAREER ── -->
+<section id="career">
+  <div class="section-wrap">
+    <div class="sec-label">CAREER</div>
+    <h2 class="sec-title">Work <em>Experience</em></h2>
+
+    <!-- Future career roadmap label -->
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+      <div style="font-family:var(--mono);font-size:.75rem;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);padding:.5rem 1rem;letter-spacing:1.5px;">
+        
+      </div>
+      <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted);"></div>
+    </div>
+
+    <div class="timeline">
+
+      
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--cyan);box-shadow:0 0 14px var(--cyan)"></div>
+        <div class="tl-date"> AUGUST 2027 — SEPTEMBER 2030 · 3-YEAR MARK</div>
+        <div class="tl-title">AI / Machine Vision Engineer</div>
+        <div class="tl-org">Technology or Manufacturing Firm · Philippines</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Developing and deploying computer vision pipelines for quality control, object detection, and industrial automation.</li>
+            <li>Training and optimizing deep learning models (CNNs, YOLO) for edge deployment on embedded devices.</li>
+            <li>Integrating AI modules with physical hardware systems — cameras, sensors, and conveyor systems.</li>
+            <li>Presenting research findings and contributing to published engineering documentation and internal patents.</li>
+          </ul>
+        </div>
+      </div>
+
+     
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--green);box-shadow:0 0 12px var(--green)"></div>
+        <div class="tl-date">JULY 2025 — JUNE 2026 </div>
+        <div class="tl-title">Junior Hardware-Software Engineer</div>
+        <div class="tl-org">Electronics / Semiconductor Company · Philippines</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Developing full-stack IoT solutions: firmware programming, PCB interfacing, and cloud data integration.</li>
+            <li>Writing and maintaining low-level C/C++ drivers for sensors, displays, and communication modules (I2C, SPI, UART).</li>
+            <li>Building dashboards and REST APIs to visualize real-time device telemetry on web or mobile platforms.</li>
+            <li>Participating in product testing, debugging hardware faults, and documenting engineering change orders (ECOs).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Entry point after graduation -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--muted);box-shadow:0 0 8px var(--muted)"></div>
+        <div class="tl-date" style="color:var(--muted)">JULY 2024 — JUNE 2025 </div>
+        <div class="tl-title">Embedded Systems / Software Dev Intern → Engineer</div>
+        <div class="tl-org">Tech Startup or Engineering Firm · Philippines</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Applying CPE fundamentals in real-world product development: circuit design, microcontroller programming, and prototyping.</li>
+            <li>Contributing to mobile or web app development projects using Python, Java, or JavaScript frameworks.</li>
+            <li>Learning professional engineering workflows: version control (Git), agile sprints, and hardware revision cycles.</li>
+            <li>Building industry experience that bridges university projects (Arduino, AI, Web) with production-grade engineering.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Current (now) -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse-now 1.5s infinite"></div>
+        <div class="tl-date" style="color:var(--red)">AUGUST 2023 · YOU ARE HERE</div>
+        <div class="tl-title">Computer Engineering Student</div>
+        <div class="tl-org">University of Bohol · Tagbilaran City, Bohol</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Building foundational skills across embedded systems, numerical methods, AI/ML, robotics, and web development.</li>
+            <li>Completing hands-on projects: Arduino robots, Python RootFinder, Fishify AI, Vision Core, Smart Home IoT, and more.</li>
+            <li>Developing the engineering mindset, problem-solving skills, and technical portfolio for industry entry.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <style>
+      @keyframes pulse-now {
+        0%,100% { box-shadow: 0 0 8px var(--red); transform: scale(1); }
+        50% { box-shadow: 0 0 20px var(--red); transform: scale(1.4); }
+      }
+    </style>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+<section id="portfolio">
+  <div class="section-wrap">
+    <div class="sec-label">PORTFOLIO</div>
+    <h2 class="sec-title">Featured <em>Projects</em></h2>
+
+    <div class="portfolio-grid">
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/pythonmark.png" alt="RootFinder Python" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=RootFinder+Python'">
+        <div class="port-card-body">
+          <div class="port-card-type">Python · Numerical Methods</div>
+          <div class="port-card-title">RootFinder App</div>
+          <div class="port-card-desc">Six numerical root-finding methods with interactive graphs and iteration tables. Supports Bisection, Newton-Raphson, Secant, and more.</div>
+        </div>
+        <div class="port-card-footer">
+          <a href="https://youtu.be/UPkNUhphjpc?si=JA47xYSvqj5svt1S" target="_blank" class="port-link">WATCH ▶</a>
+        </div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/matlabmark.png" alt="RootFinder MATLAB" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=RootFinder+MATLAB'">
+        <div class="port-card-body">
+          <div class="port-card-type">MATLAB · Numerical Methods</div>
+          <div class="port-card-title">RootFinder App</div>
+          <div class="port-card-desc">MATLAB implementation with Graphical Method and Incremental Search, featuring step-by-step plots for learning root approximation.</div>
+        </div>
+        <div class="port-card-footer">
+          <a href="https://youtu.be/Uxr1S9i_W4Y?si=5iwp3S4yRrFa87aC" target="_blank" class="port-link">WATCH ▶</a>
+        </div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/tambubot.jpeg" alt="Tambubot" onerror="this.src='https://placehold.co/400x225/0a141f/00ff9d?text=Tambubot'">
+        <div class="port-card-body">
+          <div class="port-card-type">Arduino · Robotics</div>
+          <div class="port-card-title">Tambubot</div>
+          <div class="port-card-desc">Dual-mode Arduino robot: autonomous Sumobot with sensor-based tactics, and a Bluetooth-controlled Hockeybot.</div>
+        </div>
+        <div class="port-card-footer">
+          <a href="https://youtube.com/watch?v=S3EwXi4mtws" target="_blank" class="port-link">WATCH ▶</a>
+        </div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/fishify.png" alt="Fishify AI" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=Fishify+AI'">
+        <div class="port-card-body">
+          <div class="port-card-type">AI · Machine Learning · Web</div>
+          <div class="port-card-title">Fishify AI Detector</div>
+          <div class="port-card-desc">Custom-trained ML model for real-time fish species identification via webcam or image upload. Deployed as a nautical-themed web app.</div>
+        </div>
+        <div class="port-card-footer">
+          <a href="#" class="port-link">VIEW →</a>
+        </div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/vision_core.png" alt="Vision Core" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=Vision+Core'">
+        <div class="port-card-body">
+          <div class="port-card-type">Machine Vision · Image Processing</div>
+          <div class="port-card-title">Vision Core</div>
+          <div class="port-card-desc">Comprehensive image processing toolkit: grayscale, thresholding, segmentation, convolution filters, histograms, bounding box detection, and more.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/nba_shooting.png" alt="NBA Shooting" onerror="this.src='https://placehold.co/400x225/0a141f/ffb800?text=NBA+Shooting+Challenge'">
+        <div class="port-card-body">
+          <div class="port-card-type">Game Dev · Computer Vision</div>
+          <div class="port-card-title">NBA Shooting Challenge</div>
+          <div class="port-card-desc">Interactive basketball game with live webcam feed and ball selection (Spalding, Molten, Junior), blending computer vision with sports.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/smarthome.jpg" alt="Smart Home IoT" onerror="this.src='https://placehold.co/400x225/0a141f/00ff9d?text=Smart+Home+IoT'">
+        <div class="port-card-body">
+          <div class="port-card-type">Arduino · IoT · Embedded</div>
+          <div class="port-card-title">Smart Home IoT</div>
+          <div class="port-card-desc">Miniature house model with Arduino microcontroller and sensors demonstrating home automation, real-time monitoring, and embedded programming.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/clinicsystem.jpg" alt="Clinic System" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=Clinic+System'">
+        <div class="port-card-body">
+          <div class="port-card-type">Java · Desktop App · Database</div>
+          <div class="port-card-title">University Clinic System</div>
+          <div class="port-card-desc">Desktop-based medical records management with student registration, health data tracking, allergy logging, and admin reporting dashboard.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/autogate.jpg" alt="Auto Gate" onerror="this.src='https://placehold.co/400x225/0a141f/ff3e5e?text=Automated+Gate'">
+        <div class="port-card-body">
+          <div class="port-card-type">Arduino · Embedded · Automation</div>
+          <div class="port-card-title">Automated Gate Barrier</div>
+          <div class="port-card-desc">Ultrasonic-triggered servo gate barrier prototype demonstrating real-time sensor-actuator interfacing and embedded C programming.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/rootsbranches.jpg" alt="Roots & Branches" onerror="this.src='https://placehold.co/400x225/0a141f/00e5ff?text=Roots+%26+Branches'">
+        <div class="port-card-body">
+          <div class="port-card-type">Web App · Database · UI Design</div>
+          <div class="port-card-title">Roots &amp; Branches</div>
+          <div class="port-card-desc">Web-based family tree management with tree visualization, member management, milestone tracking, and secure sharing functionality.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/ultrasonic.jpg" alt="Ultrasonic Device" onerror="this.src='https://placehold.co/400x225/0a141f/00ff9d?text=Ultrasonic+Device'">
+        <div class="port-card-body">
+          <div class="port-card-type">Arduino · Electronics · Hardware</div>
+          <div class="port-card-title">Ultrasonic Sensor Device</div>
+          <div class="port-card-desc">Dual ultrasonic sensors on an Arduino Nano housed in a hand-painted wooden enclosure, blending electronics with artistic hardware design.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+      <div class="port-card">
+        <img class="port-card-img" src="images/portfolio/lovealarm.jpg" alt="LoveAlarm" onerror="this.src='https://placehold.co/400x225/0a141f/ffb800?text=LoveAlarm'">
+        <div class="port-card-body">
+          <div class="port-card-type">UI/UX Design · Web App</div>
+          <div class="port-card-title">LoveAlarm</div>
+          <div class="port-card-desc">Login UI inspired by the Korean webtoon — warm coral gradient, clean form design, mobile-friendly layout demonstrating UI/UX principles.</div>
+        </div>
+        <div class="port-card-footer"><a href="#" class="port-link">VIEW →</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="sec-label">SERVICES</div>
+    <h2 class="sec-title">What I Can <em>Build For You</em></h2>
+
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <span class="svc-icon">⚙️</span>
+        <div class="svc-title">Software Development</div>
+        <div class="svc-desc">Academic and practical software: student management systems, simulation tools, and mini-project apps in Java, Python, or C#.</div>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-icon">🌐</span>
+        <div class="svc-title">Web Development</div>
+        <div class="svc-desc">Responsive sites and dynamic web apps using HTML, CSS, JavaScript, and PHP, integrated with back-end databases.</div>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-icon">🤖</span>
+        <div class="svc-title">Embedded Systems</div>
+        <div class="svc-desc">Arduino and microcontroller projects: sensors, actuators, IoT prototypes, and automation systems for real-world applications.</div>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-icon">👁️</span>
+        <div class="svc-title">AI / Computer Vision</div>
+        <div class="svc-desc">Custom ML model training, image classification, object detection, and machine vision pipelines for practical detection tasks.</div>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-icon">🎨</span>
+        <div class="svc-title">UI/UX & Branding</div>
+        <div class="svc-desc">User interface design, wireframing, and brand identity for digital products, campus events, and student organizations.</div>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-icon">💬</span>
+        <div class="svc-title">Tech Consultancy</div>
+        <div class="svc-desc">Project planning, logic architecture, hardware design advice, and documentation support for engineering students and teams.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="sec-label">CONTACT</div>
+    <h2 class="sec-title">Let's <em>Connect</em></h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p style="color:var(--muted);margin-bottom:2rem;font-size:.98rem">Whether you have a project idea, a collaboration in mind, or just want to talk tech — my inbox is open.</p>
+
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📍</div>
+          <div class="cinfo-text">
+            <strong>LOCATION</strong>
+            1315 Sta. Cruz Street Pasong,<br>Garcia Hernandez, Bohol
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">✉️</div>
+          <div class="cinfo-text">
+            <strong>EMAIL</strong>
+            arielgalbo09@gmail.com<br>
+            mlqgalbo@universityofbohol.edu.ph
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📞</div>
+          <div class="cinfo-text">
+            <strong>PHONE</strong>
+            (+63) 930 280 8236
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="return false">
+        <div class="form-group">
+          <label>NAME</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>EMAIL</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>SUBJECT</label>
+          <input type="text" placeholder="What's this about?">
+        </div>
+        <div class="form-group">
+          <label>MESSAGE</label>
+          <textarea placeholder="Your message..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center">SEND MESSAGE</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2024 Mark Lito Galbo · Computer Engineering Student · University of Bohol</p>
+  <div class="footer-social">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Animate circuit nodes
+  const container = document.getElementById('nodes');
+  for (let i = 0; i < 18; i++) {
+    const n = document.createElement('div');
+    n.className = 'node';
+    n.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-delay:${Math.random()*5}s;
+      animation-duration:${3+Math.random()*4}s;
+    `;
+    n.style.setProperty('--w', Math.random()*120+40+'px');
+    container.appendChild(n);
+  }
+
+  // Skill bars on scroll
+  const fills = document.querySelectorAll('.skill-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.style.width;
+        e.target.classList.add('animate');
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => obs.observe(f));
+</script>
+</body>
+</html>
